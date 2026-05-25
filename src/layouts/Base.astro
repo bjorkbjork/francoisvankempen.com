@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Francois van Kempen — systems, cities, and hard problems." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} — Francois van Kempen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/" class="nav-home">F. van Kempen</a>
+        <div class="nav-links">
+          <a href="/work">Work</a>
+          <a href="/projects">Projects</a>
+          <a href="/beyond-software">Beyond Software</a>
+          <a href="/writing">Blog</a>
+          <a href="/contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <p>Melbourne, VIC &nbsp;·&nbsp; <a href="https://github.com/bjorkbjork">GitHub</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/francoisvankempen">LinkedIn</a></p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  header {
+    padding: 2.5rem 0 2rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 3rem;
+  }
+
+  nav {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-home {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-home:hover {
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.9rem;
+  }
+
+  .nav-links a {
+    color: var(--ink-faded);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
+  }
+
+  .nav-links a:hover {
+    color: var(--accent);
+  }
+
+  main {
+    min-height: calc(100vh - 200px);
+    padding-bottom: 4rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2rem 0;
+    font-size: 0.8rem;
+    color: var(--ink-ghost);
+  }
+
+  footer p { margin: 0; }
+
+  footer a {
+    color: var(--ink-ghost);
+  }
+</style>

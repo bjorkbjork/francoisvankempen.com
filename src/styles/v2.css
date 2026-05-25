@@ -1,0 +1,171 @@
+/* Hero */
+.v2-hero {
+  padding: clamp(3rem, 6vh, 5rem) 0;
+}
+
+.v2-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  margin: 0 0 2.5rem;
+}
+
+.v2-name .line { display: block; }
+.v2-name .indent { padding-left: clamp(2rem, 8vw, 6rem); }
+.v2-name em { font-style: italic; }
+
+.v2-lede {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--ink-faded);
+  max-width: 30rem;
+  margin: 0;
+}
+
+/* Inline highlights */
+.hi {
+  border-bottom: 3px solid transparent;
+  padding-bottom: 1px;
+}
+
+.hi.coral   { border-bottom-color: #e8a090; }
+.hi.mustard { border-bottom-color: #d4a020; }
+.hi.teal    { border-bottom-color: #8aaba4; }
+
+/* Bands */
+.v2-band {
+  border-top: 6px solid var(--rule);
+  padding: 2.5rem 0;
+}
+
+.coral-band   { border-top-color: #e8a090; }
+.mustard-band { border-top-color: #d4a020; }
+.teal-band    { border-top-color: #8aaba4; }
+
+.band-inner {
+  display: grid;
+  grid-template-columns: clamp(6rem, 18vw, 12rem) 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.band-header h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.band-header h2 em { font-style: italic; }
+
+.band-number {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-ghost);
+  margin-bottom: 0.5rem;
+}
+
+.band-content p {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  margin: 0;
+  color: var(--ink-faded);
+}
+
+.band-meta { margin-top: 1.2rem; }
+
+.band-link {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.band-link:hover { text-decoration: underline; }
+
+/* Post */
+.v2-post {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.v2-post + .v2-post {
+  margin-top: 0.6rem;
+}
+
+.v2-post-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.v2-post-title:hover {
+  color: var(--accent);
+}
+
+.v2-post-date {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+}
+
+.v2-post-empty {
+  font-size: 0.9rem;
+  color: var(--ink-ghost);
+  margin: 0;
+}
+
+.v2-post-status {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  border: 1px solid var(--rule);
+  padding: 0.15em 0.5em;
+}
+
+/* Now */
+.v2-now {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.label {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  margin-bottom: 1rem;
+}
+
+.v2-now-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--ink-faded);
+}
+
+.sep { color: var(--ink-ghost); }
+
+@media (max-width: 700px) {
+  .band-inner {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .v2-name .indent {
+    padding-left: 1rem;
+  }
+}

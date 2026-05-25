@@ -1,0 +1,325 @@
+---
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Francois van Kempen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body class="v4">
+    <nav class="v4-nav">
+      <a href="/" class="nav-name">F. van Kempen</a>
+      <div class="nav-links">
+        <a href="/v1">V1</a>
+        <a href="/v2">V2</a>
+        <a href="/v3">V3</a>
+        <a href="/v4">V4</a>
+        <a href="/writing">Writing</a>
+        <a href="/work">Work</a>
+        <a href="mailto:francois@francoisvankempen.com">Contact</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="v4-hero">
+        <h1 class="v4-name">
+          <span class="line">Franc<em>o</em>is</span>
+          <span class="line indent">van Kempen</span>
+        </h1>
+        <p class="v4-lede">
+          I like <span class="hi teal">hard problems</span>. Systems that are
+          difficult to get right — whether that's a
+          <span class="hi coral">compiler</span> or a
+          <span class="hi mustard">city</span>.
+        </p>
+      </section>
+
+      <section class="v4-band coral-band">
+        <div class="band-inner">
+          <div class="band-header">
+            <span class="band-number">01</span>
+            <h2>C<em>o</em>mpilers &amp; Platf<em>o</em>rms</h2>
+          </div>
+          <div class="band-content">
+            <p>
+              Currently Principal Engineer at <a href="https://atlastix.io">Atlastix</a>.
+              A custom DSL with a hand-written compiler. A durable workflow engine
+              on Temporal. An agent factory that keeps long-running agents viable
+              in production.
+            </p>
+            <div class="band-meta">
+              <a href="/work" class="band-link">See work &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="v4-band mustard-band">
+        <div class="band-inner">
+          <div class="band-header">
+            <span class="band-number">02</span>
+            <h2>Cit<em>i</em>es &amp; P<em>o</em>litics</h2>
+          </div>
+          <div class="band-content">
+            <p>
+              NSW Regional Youth Taskforce. State Emergency Service storm operator.
+              A stint in politics. Now studying Computing &amp; Software Systems
+              and Urban Planning at the University of Melbourne.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="v4-band teal-band">
+        <div class="band-inner">
+          <div class="band-header">
+            <span class="band-number">03</span>
+            <h2>Writing</h2>
+          </div>
+          <div class="band-content">
+            <div class="v4-post">
+              <span class="v4-post-title">Why I built a DSL instead of using Python's AST module</span>
+              <span class="v4-post-status">soon</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="v4-now">
+        <span class="label">Now</span>
+        <div class="v4-now-items">
+          <span>Execution engines &amp; DSL compilers</span>
+          <span class="sep">·</span>
+          <span>B. Design at UniMelb</span>
+          <span class="sep">·</span>
+          <span>Looking for what's next</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="v4-footer">
+      <p>Melbourne, VIC &nbsp;·&nbsp; <a href="https://github.com/bjorkbjork">GitHub</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/francoisvankempen">LinkedIn</a></p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  body.v4 {
+    max-width: none;
+    border-left: none;
+    border-right: none;
+    padding: 0;
+    background: var(--paper);
+  }
+
+  body.v4::before { display: none; }
+
+  /* Nav */
+  .v4-nav {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: 2rem clamp(2rem, 6vw, 8rem);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nav-name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-name:hover { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.9rem;
+  }
+
+  .nav-links a {
+    color: var(--ink-faded);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* Hero */
+  .v4-hero {
+    padding: clamp(4rem, 8vh, 8rem) clamp(2rem, 6vw, 8rem);
+  }
+
+  .v4-name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    margin: 0 0 2.5rem;
+  }
+
+  .v4-name .line { display: block; }
+  .v4-name .indent { padding-left: clamp(2rem, 8vw, 10rem); }
+  .v4-name em { font-style: italic; }
+
+  .v4-lede {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    line-height: 1.6;
+    color: var(--ink-faded);
+    max-width: 38rem;
+    margin: 0;
+  }
+
+  /* Inline highlights — color as meaning */
+  .hi {
+    border-bottom: 3px solid transparent;
+    padding-bottom: 1px;
+  }
+
+  .hi.coral   { border-bottom-color: #e8a090; }
+  .hi.mustard { border-bottom-color: #d4a020; }
+  .hi.teal    { border-bottom-color: #8aaba4; }
+
+  /* Bands — each section is a full-width stripe with color identity */
+  .v4-band {
+    border-top: 6px solid var(--rule);
+    padding: clamp(2.5rem, 4vh, 4rem) clamp(2rem, 6vw, 8rem);
+  }
+
+  .coral-band   { border-top-color: #e8a090; }
+  .mustard-band { border-top-color: #d4a020; }
+  .teal-band    { border-top-color: #8aaba4; }
+
+  .band-inner {
+    display: grid;
+    grid-template-columns: clamp(8rem, 20vw, 16rem) 1fr;
+    gap: clamp(2rem, 4vw, 5rem);
+    align-items: start;
+  }
+
+  .band-header {
+    position: relative;
+  }
+
+  .band-number {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-ghost);
+    margin-bottom: 0.5rem;
+  }
+
+  .band-header h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .band-header h2 em { font-style: italic; }
+
+  .band-content p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin: 0;
+    color: var(--ink-faded);
+    max-width: 40rem;
+  }
+
+  .band-meta {
+    margin-top: 1.2rem;
+  }
+
+  .band-link {
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .band-link:hover { text-decoration: underline; }
+
+  /* Post */
+  .v4-post {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .v4-post-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-ghost);
+  }
+
+  .v4-post-status {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-ghost);
+    border: 1px solid var(--rule);
+    padding: 0.15em 0.5em;
+  }
+
+  /* Now */
+  .v4-now {
+    padding: 2.5rem clamp(2rem, 6vw, 8rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .label {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-ghost);
+    margin-bottom: 1rem;
+  }
+
+  .v4-now-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--ink-faded);
+  }
+
+  .sep { color: var(--ink-ghost); }
+
+  /* Footer */
+  .v4-footer {
+    border-top: 1px solid var(--rule);
+    padding: 2rem clamp(2rem, 6vw, 8rem);
+    font-size: 0.8rem;
+    color: var(--ink-ghost);
+  }
+
+  .v4-footer p { margin: 0; }
+  .v4-footer a { color: var(--ink-ghost); }
+
+  @media (max-width: 700px) {
+    .band-inner {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .v4-name .indent {
+      padding-left: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Contact">
+  <h1>Contact</h1>
+
+  <p>
+    You can reach me at <span class="email">me<span class="at">[at]</span>francoisvankempen<span class="dot">[dot]</span>com</span>
+  </p>
+</Base>
+
+<style>
+  h1 { margin-bottom: 1.5rem; }
+
+  .email {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  .at, .dot {
+    color: var(--ink-ghost);
+  }
+</style>

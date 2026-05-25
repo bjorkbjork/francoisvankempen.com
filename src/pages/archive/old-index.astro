@@ -1,0 +1,173 @@
+---
+import Base from '../layouts/Base.astro';
+
+const posts = [
+  {
+    slug: 'why-i-built-a-dsl',
+    title: 'Why I built a DSL instead of using Python\'s AST module',
+    date: 'Coming soon',
+    description: 'The decisions behind building a complete programming language for AI-generated workflow automation — and why the obvious approach would have failed.',
+    draft: true,
+  }
+];
+---
+
+<Base title="Home">
+  <section class="intro">
+    <div class="intro-header">
+      <h1>Francois van Kempen</h1>
+      <span class="stamp">Melbourne</span>
+    </div>
+
+    <p class="lede serif">
+      I like hard problems. Right now that means AI systems — compilers, agent execution engines, distributed platforms. Previously it meant cities and politics.
+    </p>
+
+    <p>
+      Currently Principal Engineer at <a href="https://atlastix.io">Atlastix</a>, where I designed and built the core AI automation platform from the ground up — a custom DSL with a hand-written compiler, a durable workflow engine on Temporal, and an agent factory that keeps long-running agents viable in production. Studying Computing &amp; Software Systems and Urban Planning at the University of Melbourne.
+    </p>
+
+    <p>
+      Before software: NSW Regional Youth Taskforce, State Emergency Service storm operator, a stint in politics. I seem to gravitate toward things that are hard to get right.
+    </p>
+  </section>
+
+  <hr />
+
+  <section class="writing-section">
+    <h2>Writing</h2>
+
+    {posts.map(post => (
+      <article class="post-entry">
+        <div class="post-meta">
+          <span class="muted">{post.date}</span>
+          {post.draft && <span class="draft-marker">draft</span>}
+        </div>
+        {post.draft
+          ? <h3 class="post-title dimmed">{post.title}</h3>
+          : <h3 class="post-title"><a href={`/writing/${post.slug}`}>{post.title}</a></h3>
+        }
+        <p class="post-desc muted">{post.description}</p>
+      </article>
+    ))}
+  </section>
+
+  <hr />
+
+  <section class="now-section">
+    <h2>Now</h2>
+    <ul>
+      <li>Building agentic AI systems in production — execution engines, DSL compilers, multi-cloud inference routing</li>
+      <li>First year of a B. Design (Computing &amp; Software Systems / Urban Planning) at UniMelb, part-time</li>
+      <li>Writing about probabilistic determinism, DSL design, and why edges should be an inevitability of structure</li>
+      <li>Looking for what's next</li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-top: 1rem;
+  }
+
+  .intro-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .intro-header h1 {
+    flex: 1;
+  }
+
+  .intro-header .stamp {
+    margin-top: 0.6rem;
+  }
+
+  .lede {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: var(--ink-faded);
+    margin-bottom: 1.6rem;
+  }
+
+  .writing-section h2,
+  .now-section h2 {
+    margin-top: 0;
+  }
+
+  .post-entry {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .post-entry:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  .draft-marker {
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-ghost);
+    border: 1px solid var(--rule);
+    padding: 0.1em 0.5em;
+  }
+
+  .post-title {
+    font-size: 1.05rem;
+    margin: 0 0 0.5rem;
+    line-height: 1.35;
+  }
+
+  .post-title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .post-title a:hover {
+    color: var(--accent);
+  }
+
+  .post-title.dimmed {
+    color: var(--ink-ghost);
+  }
+
+  .post-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .now-section ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .now-section ul li {
+    padding-left: 1.2rem;
+    position: relative;
+    margin-bottom: 0.6rem;
+  }
+
+  .now-section ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--ink-ghost);
+  }
+</style>

@@ -1,0 +1,221 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Home — V2 Retro Warm">
+  <section class="v2-hero">
+    <h1 class="v2-name">
+      <span class="line1">franc<span class="filled-o">o</span>is</span>
+      <span class="line2">van Kempen</span>
+    </h1>
+    <div class="v2-role-bar">
+      <div class="role-pill coral">Principal Engineer</div>
+      <div class="role-pill mustard">Melb<span class="filled-o dark">o</span>urne</div>
+      <div class="role-pill teal">AI Systems</div>
+    </div>
+  </section>
+
+  <section class="v2-lede">
+    <p>
+      I like hard pr<span class="filled-o">o</span>blems. Right now that means
+      compilers, agent execution engines, and distributed platforms.
+      Previ<span class="filled-o dark">o</span>usly it meant cities and politics.
+    </p>
+  </section>
+
+  <section class="v2-two-col">
+    <div class="v2-col">
+      <h2>N<span class="filled-o">o</span>w</h2>
+      <p>
+        At <a href="https://atlastix.io">Atlastix</a> — designed and built
+        the core AI automation platform from the ground up. A custom DSL with a
+        hand-written compiler, durable workflows on Temporal, an agent factory
+        that keeps long-running agents viable in production.
+      </p>
+      <p>
+        Studying Computing &amp; Software Systems and Urban Planning at UniMelb.
+      </p>
+    </div>
+    <div class="v2-col">
+      <h2>Bef<span class="filled-o dark">o</span>re</h2>
+      <p>
+        NSW Regional Youth Taskforce. State Emergency Service storm operator.
+        A stint in politics. I gravitate toward things that are hard to get right.
+      </p>
+    </div>
+  </section>
+
+  <section class="v2-writing">
+    <h2>Writing</h2>
+    <div class="v2-post">
+      <span class="v2-post-status">Coming soon</span>
+      <span class="v2-post-title">Why I built a DSL instead of using Pyth<span class="filled-o">o</span>n's AST module</span>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* --- V2: Retro Warm --- */
+
+  .v2-hero {
+    padding: 3rem 0 2rem;
+  }
+
+  .v2-name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: clamp(3.2rem, 9vw, 5rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin: 0 0 2rem;
+  }
+
+  .v2-name .line1 {
+    display: block;
+  }
+
+  .v2-name .line2 {
+    display: block;
+    font-style: italic;
+    color: var(--ink-faded);
+    font-size: 0.6em;
+    letter-spacing: 0.01em;
+    margin-top: 0.2em;
+  }
+
+  /* Colored counter (the filled letter-o trick) */
+  .filled-o {
+    position: relative;
+    display: inline-block;
+  }
+
+  .filled-o::after {
+    content: '';
+    position: absolute;
+    width: 0.38em;
+    height: 0.38em;
+    background: var(--accent);
+    border-radius: 50%;
+    top: 0.28em;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+    opacity: 0.7;
+  }
+
+  .filled-o.dark::after {
+    background: #d4a020;
+  }
+
+  /* Role pills */
+  .v2-role-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .role-pill {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4em 1em;
+    border-radius: 2px;
+    font-family: var(--font-body);
+  }
+
+  .role-pill.coral {
+    background: #f0d8d0;
+    color: #6b2010;
+  }
+
+  .role-pill.mustard {
+    background: #f0e0a0;
+    color: #5a4a00;
+  }
+
+  .role-pill.teal {
+    background: #c8ddd8;
+    color: #1a3a30;
+  }
+
+  /* Lede */
+  .v2-lede {
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 2.5rem 0;
+  }
+
+  .v2-lede p {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin: 0;
+    color: var(--ink-faded);
+  }
+
+  /* Two columns */
+  .v2-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .v2-two-col h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin: 0 0 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .v2-two-col p {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--ink-faded);
+  }
+
+  /* Writing section */
+  .v2-writing {
+    padding: 2.5rem 0;
+  }
+
+  .v2-writing h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin: 0 0 1.2rem;
+  }
+
+  .v2-post {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+  }
+
+  .v2-post-status {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-ghost);
+    border: 1px solid var(--rule);
+    padding: 0.2em 0.6em;
+    white-space: nowrap;
+  }
+
+  .v2-post-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-ghost);
+  }
+
+  @media (max-width: 600px) {
+    .v2-two-col {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

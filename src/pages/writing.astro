@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+
+const posts: any[] = [];
+---
+
+<Base title="Writing">
+  <h1>Writing</h1>
+  <p class="serif" style="color: var(--ink-faded); font-style: italic; margin-bottom: 3rem;">
+    Notes on systems, cities, and the decisions that shape them.
+  </p>
+
+  {posts.length === 0 && (
+    <p class="muted">First post coming soon.</p>
+  )}
+
+  {posts.map(post => (
+    <article class="post-entry">
+      <p class="muted post-date">{post.date}</p>
+      <h2><a href={`/writing/${post.slug}`}>{post.title}</a></h2>
+      <p>{post.description}</p>
+    </article>
+  ))}
+</Base>
+
+<style>
+  h1 {
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 6px solid var(--teal);
+  }
+
+  .post-entry {
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 3px solid var(--teal);
+    opacity: 0.4;
+  }
+
+  .post-date {
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .post-entry h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.2rem;
+  }
+
+  .post-entry h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .post-entry h2 a:hover {
+    color: var(--accent);
+  }
+</style>

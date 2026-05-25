@@ -1,0 +1,182 @@
+---
+import Base from '../layouts/Base.astro';
+import { tagColors, darkTextTags } from '../data/tag-colors';
+
+function tagStyle(tag: string) {
+  const bg = tagColors[tag] || '#4a4540';
+  const fg = darkTextTags.has(tag) ? '#1a1612' : '#f5f0e8';
+  return `background: ${bg}; color: ${fg};`;
+}
+---
+
+<Base title="Work">
+  <h1>Work</h1>
+
+  <p class="serif" style="color: var(--ink-faded); font-style: italic; margin-bottom: 3rem;">
+    Principal Engineer and platform architect specialising in production-grade agentic AI systems. Not every enterprise process should be handed to a probabilistic agent. Processes where the <em>how</em> is critical demand deterministic, auditable execution. Processes where only the <em>what</em> matters are where agents thrive.
+  </p>
+
+  <section class="work-section">
+    <h2>Technical Skills</h2>
+    <ul>
+      <li><strong>Languages:</strong> Python (expert), Rust, C#, Kotlin, Java, JavaScript / TypeScript, PHP</li>
+      <li><strong>AI &amp; Agentic Systems:</strong> DSL design, compiler construction (lexer, parser, formatter, type checker, WASM), durable execution, agentic frameworks, tool-use protocols, human-in-the-loop governance, provider-agnostic LLM routing, RAG, vector retrieval, context compaction, message streaming, distributed compute</li>
+      <li><strong>Infrastructure:</strong> Kubernetes (AKS/EKS), Terraform, Helm, Azure (AI Foundry, AI Search, Blob, Front Door, Document Intelligence, Key Vault), AWS (Bedrock), GCP, GitHub Actions CI/CD, multi-environment IaC</li>
+      <li><strong>Platform:</strong> Multi-tenant SaaS, role-based access control with row-level security, billing integration, identity &amp; access management, OAuth2, REST APIs, modern frontend (React / TypeScript), browser-embedded editors, WebAssembly, message queues</li>
+      <li><strong>Integrations:</strong> ERP systems (SAP OData), email &amp; calendar (Microsoft Graph, Gmail), accounting (Xero, MYOB), source control &amp; CI/CD, payment processing</li>
+      <li><strong>Human languages:</strong> English (native), Russian (intermediate, studying)</li>
+    </ul>
+  </section>
+
+  <hr />
+
+  <section class="work-section">
+    <h2>Principal Engineer <span class="muted" style="font-family: var(--font-body); font-size: 0.85rem;">Atlastix &middot; Sep 2025 &ndash; Present</span></h2>
+
+    <p class="muted" style="font-style: italic;">Promoted to Principal Engineer within six months after independently delivering the company's core AI platform.</p>
+
+    <div class="work-tags">
+      {['Python', 'Rust', 'TypeScript', 'Kubernetes', 'Terraform', 'Azure', 'AWS', 'GCP', 'Temporal', 'Kafka', 'React', 'WebAssembly'].map(tag => (
+        <span class="work-tag" style={tagStyle(tag)}>{tag}</span>
+      ))}
+    </div>
+
+    <ul>
+      <li>Designed and built a custom programming language &mdash; hand-written lexer, recursive descent parser, type checker, and a Rust/WASM compiler with three targets. The platform's core differentiator.</li>
+      <li>Architected the durable workflow engine and agent factory on Temporal, with microservice isolation via Kafka for independent scaling and failure containment.</li>
+      <li>Built a provider-agnostic inference layer routing across GCP, Azure, and AWS &mdash; no vendor lock-in on models or cloud.</li>
+      <li>Designed human-in-the-loop gating for agent actions, process mining and extraction pipelines, and consulted directly with enterprise clients on automation strategy.</li>
+      <li>Owned infrastructure end-to-end: Kubernetes on AKS, Terraform IaC, Helm charts, and GitHub Actions CI/CD across 7 deployment environments. Shipped 65+ production releases.</li>
+      <li>Led engineering hiring, defined technical direction across 21 repositories, and represented engineering in customer and sales meetings.</li>
+    </ul>
+  </section>
+
+  <hr />
+
+  <section class="work-section">
+    <h2>Software Engineer <span class="muted" style="font-family: var(--font-body); font-size: 0.85rem;">Atlastix &middot; Mar 2025 &ndash; Sep 2025</span></h2>
+    <div class="work-tags">
+      {['Python', 'TypeScript', 'React', 'Kafka', 'PostgreSQL'].map(tag => (
+        <span class="work-tag" style={tagStyle(tag)}>{tag}</span>
+      ))}
+    </div>
+
+    <ul>
+      <li>Built the foundational AI agent platform from scratch: data model, execution engine, tool servers, real-time streaming, and the React frontend &mdash; all simultaneously.</li>
+      <li>Made the architectural call to extract the agent engine into its own microservice, a decision that shaped the platform's scalability model.</li>
+      <li>Managed contractor delivery and engineering coordination across the initial build.</li>
+    </ul>
+  </section>
+
+  <hr />
+
+  <section class="work-section">
+    <h2>Junior Software Developer <span class="muted" style="font-family: var(--font-body); font-size: 0.85rem;">You'reOnTime &middot; Aug 2024 &ndash; Feb 2025</span></h2>
+    <div class="work-tags">
+      {['C#', '.NET', 'jQuery', 'HTML', 'MySQL'].map(tag => (
+        <span class="work-tag" style={tagStyle(tag)}>{tag}</span>
+      ))}
+    </div>
+
+    <ul>
+      <li>Delivered major upgrades to a legacy ASP.NET + jQuery system: .NET version migrations, modern UI/UX layers, and integration of AI/ML capabilities into production features. Owned multiple features end-to-end across frontend, backend, and MySQL.</li>
+    </ul>
+  </section>
+
+  <hr />
+
+  <section class="work-section">
+    <h2>Department Manager <span class="muted" style="font-family: var(--font-body); font-size: 0.85rem;">Woolworths Supermarkets &middot; Feb 2023 &ndash; Aug 2023</span></h2>
+    <ul>
+      <li>Managed 11 direct reports; performed duty manager role twice weekly overseeing full store operations including rostering, stock control, and loss prevention.</li>
+    </ul>
+  </section>
+
+  <hr />
+
+  <section class="work-section">
+    <h2>Education</h2>
+    <ul>
+      <li><strong>Bachelor of Design &mdash; Computing &amp; Software Systems / Urban Planning</strong><br />University of Melbourne, 2025&ndash;2028. Part-time alongside full-time employment. Concurrent Diploma in Languages (Russian).</li>
+      <li><strong>Diploma of Information Technology</strong><br />Victoria University, Feb&ndash;Jul 2024. GPA 7.0 &mdash; transferred to University of Melbourne.</li>
+    </ul>
+  </section>
+
+  <hr />
+
+  <section class="work-section">
+    <h2>Other</h2>
+    <ul>
+      <li>NSW State Emergency Service &mdash; Storm &amp; Water Operator (2019&ndash;2024)</li>
+      <li>Duke of Edinburgh Gold Award</li>
+      <li>NSW Regional Youth Taskforce &mdash; North Coast Representative (2021&ndash;2022)</li>
+    </ul>
+  </section>
+
+  <hr />
+
+  <p>
+    Available for senior engineering roles, technical consulting in the AI automation space, and conversations about hard problems. <a href="mailto:francois@francoisvankempen.com">Get in touch.</a>
+  </p>
+</Base>
+
+<style>
+  h1 {
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 6px solid var(--coral);
+  }
+
+  .work-section {
+    margin-bottom: 1rem;
+  }
+
+  hr {
+    border-top: 3px solid var(--coral);
+    opacity: 0.4;
+  }
+
+  .work-section h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .work-section ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .work-section ul li {
+    padding-left: 1.4rem;
+    position: relative;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .work-section ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--ink-ghost);
+  }
+
+  .work-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .work-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25em 0.65em;
+    border-radius: 3px;
+    color: #f5f0e8;
+  }
+</style>

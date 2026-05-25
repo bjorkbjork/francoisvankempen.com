@@ -1,0 +1,92 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  date: string;
+  description?: string;
+}
+
+const { title, date, description } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <article class="post">
+    <header class="post-header">
+      <p class="post-date muted">{date}</p>
+      <h1>{title}</h1>
+      {description && <p class="post-desc serif">{description}</p>}
+      <hr class="post-rule" />
+    </header>
+
+    <div class="post-body">
+      <slot />
+    </div>
+
+    <footer class="post-footer">
+      <hr />
+      <p class="muted">
+        <a href="/writing">← All writing</a>
+      </p>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .post {
+    max-width: var(--content-width);
+  }
+
+  .post-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .post-date {
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .post-header h1 {
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+
+  .post-desc {
+    font-size: 1.05rem;
+    color: var(--ink-faded);
+    margin-bottom: 0;
+    font-style: italic;
+  }
+
+  .post-rule {
+    margin-top: 2rem;
+    margin-bottom: 0;
+  }
+
+  .post-body {
+    padding-top: 2rem;
+  }
+
+  .post-body :global(h2) {
+    margin-top: 3rem;
+  }
+
+  .post-body :global(p:first-child::first-letter) {
+    font-family: var(--font-display);
+    font-size: 3.2em;
+    line-height: 0.8;
+    float: left;
+    margin: 0.05em 0.08em 0 0;
+    color: var(--ink);
+  }
+
+  .post-footer {
+    margin-top: 4rem;
+  }
+
+  .post-footer p {
+    margin-top: 1.5rem;
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/v1.css';
+---
+
+<Base title="Home — V1">
+  <section class="v1-hero">
+    <div class="v1-hero-grid">
+      <h1 class="v1-name">
+        <span class="line1">fran<span class="filled-o">ç</span>ois</span>
+        <span class="line2">van Kempen</span>
+      </h1>
+      <div class="v1-facts">
+        <div class="fact"><span class="fl">Role</span><span class="fv">Principal Engineer</span></div>
+        <div class="fact"><span class="fl">At</span><span class="fv"><a href="https://atlastix.io">Atlastix</a></span></div>
+        <div class="fact"><span class="fl">Based</span><span class="fv">Melb<span class="filled-o dark">o</span>urne</span></div>
+        <div class="fact"><span class="fl">Study</span><span class="fv">UniMelb</span></div>
+      </div>
+    </div>
+    <div class="v1-role-bar">
+      <a href="/work" class="role-pill coral">Software</a>
+      <a href="/work" class="role-pill mustard">Policy</a>
+      <a href="/writing" class="role-pill teal">Blog</a>
+    </div>
+  </section>
+
+  <section class="v1-lede-wrap">
+    <p class="v1-lede">
+      I like <span class="u teal">hard problems</span>. Systems that are
+      difficult to get right — whether that's a
+      <span class="u coral">compiler</span> or a
+      <span class="u mustard">city</span>.
+    </p>
+  </section>
+
+  <section class="v1-two-col">
+    <div class="v1-col">
+      <h2>N<span class="filled-o">o</span>w</h2>
+      <p>
+        At <a href="https://atlastix.io">Atlastix</a> — designed and built
+        the core AI automation platform from the ground up. A custom DSL with a
+        hand-written compiler, durable workflows on Temporal, an agent factory
+        that keeps long-running agents viable in production.
+      </p>
+      <p>
+        Studying Computing &amp; Software Systems and Urban Planning at UniMelb.
+      </p>
+    </div>
+    <div class="v1-col">
+      <h2>Bef<span class="filled-o dark">o</span>re</h2>
+      <p>
+        NSW Regional Youth Taskforce. State Emergency Service storm operator.
+        A stint in politics. I gravitate toward things that are hard to get right.
+      </p>
+    </div>
+  </section>
+
+  <section class="v1-writing">
+    <h2>Writing</h2>
+    <div class="v1-post">
+      <span class="v1-post-status">Coming soon</span>
+      <span class="v1-post-title">Why I built a DSL instead of using Pyth<span class="filled-o">o</span>n's AST module</span>
+    </div>
+  </section>
+</Base>

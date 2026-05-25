@@ -1,0 +1,338 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Home — V1">
+  <section class="name-block">
+    <h1 class="p-name">
+      <span class="name-line1">Franc<em>o</em>is <span class="dot-coral"></span></span>
+    </h1>
+    <div class="name-line2-wrap">
+      <div class="p-facts">
+        <div class="fact"><span class="fact-label">Role</span><span class="fact-value">Principal Engineer</span></div>
+        <div class="fact"><span class="fact-label">At</span><span class="fact-value"><a href="https://atlastix.io">Atlastix</a></span></div>
+        <div class="fact"><span class="fact-label">Based</span><span class="fact-value">Melbourne</span></div>
+        <div class="fact"><span class="fact-label">Study</span><span class="fact-value">UniMelb</span></div>
+      </div>
+      <h1 class="p-name-last">van Kempen</h1>
+    </div>
+  </section>
+
+  <p class="p-lede">
+    I like <span class="u teal">hard problems</span>. Systems that are
+    difficult to get right — whether that's a
+    <span class="u coral">compiler</span> or a
+    <span class="u mustard">city</span>.
+  </p>
+
+  <section class="cards">
+    <a href="/work" class="p-card coral">
+      <span class="p-card-num">01</span>
+      <span class="p-card-title">Compilers &amp;<br/>Platforms</span>
+    </a>
+    <a href="/work" class="p-card mustard">
+      <span class="p-card-num">02</span>
+      <span class="p-card-title">Cities &amp;<br/>Politics</span>
+    </a>
+    <a href="/writing" class="p-card teal">
+      <span class="p-card-num">03</span>
+      <span class="p-card-title">Writing</span>
+    </a>
+  </section>
+
+  <section class="about">
+    <div class="about-lead">
+      <p>
+        Currently at <a href="https://atlastix.io">Atlastix</a>, where I
+        designed the core AI automation platform — a custom DSL with a
+        hand-written compiler, a durable workflow engine on Temporal, and an
+        agent factory that keeps long-running agents viable in production.
+      </p>
+    </div>
+    <div class="about-aside">
+      <p>
+        Before software — NSW Regional Youth Taskforce, State Emergency
+        Service storm operator, a stint in politics. Studying Computing
+        &amp; Software Systems and Urban Planning at UniMelb.
+      </p>
+    </div>
+  </section>
+
+  <section class="writing-section">
+    <span class="section-label">Writing</span>
+    <div class="post-row">
+      <span class="post-date">Coming soon</span>
+      <span class="post-title">Why I built a DSL instead of using Python's AST module</span>
+    </div>
+  </section>
+
+  <section class="now-section">
+    <span class="section-label">Now</span>
+    <div class="now-items">
+      <span>Execution engines &amp; DSL compilers</span>
+      <span class="dot">·</span>
+      <span>B. Design at UniMelb</span>
+      <span class="dot">·</span>
+      <span>Looking for what's next</span>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .name-block {
+    padding: 3rem 0 0;
+  }
+
+  .name-line2-wrap {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+  }
+
+  .cards {
+    display: flex;
+    margin-top: 4rem;
+  }
+
+  .cards .p-card {
+    flex: 1;
+  }
+
+
+  /* Name — v4 style, big with indent */
+  .p-name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: clamp(3.5rem, 10vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.3rem;
+  }
+
+  .p-name em { font-style: italic; }
+
+  .name-line1 {
+    display: block;
+  }
+
+  .p-name-last {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 500;
+    font-size: clamp(4rem, 12vw, 6.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 0;
+    white-space: nowrap;
+    align-self: center;
+    margin-top: -15px;
+  }
+
+  /* Coral dot after Francois */
+  .dot-coral {
+    display: inline-block;
+    width: 0.4em;
+    height: 0.4em;
+    background: #e8a090;
+    border-radius: 50%;
+    vertical-align: 0.1em;
+    margin-left: 0.5rem;
+  }
+
+  /* Facts — inline left of van Kempen, aligned to bottom */
+  .p-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    flex-shrink: 0;
+    margin-right: 1.2rem;
+    margin-top: 10px;
+  }
+
+  .fact {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+  }
+
+  .fact-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-ghost);
+    min-width: 2.5rem;
+    font-family: var(--font-body);
+  }
+
+  .fact-value {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .fact-value a {
+    color: var(--ink);
+    text-decoration-color: var(--accent);
+  }
+
+  /* Lede — smaller, intentional underlines */
+  .p-lede {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--ink-faded);
+    margin: 5rem 0 2.5rem;
+    max-width: 28rem;
+  }
+
+  .u {
+    text-decoration: underline;
+    text-decoration-thickness: 2.5px;
+    text-underline-offset: 3px;
+    text-decoration-color: transparent;
+  }
+
+  .u.coral   { text-decoration-color: #e8a090; }
+  .u.mustard { text-decoration-color: #d4a020; }
+  .u.teal    { text-decoration-color: #8aaba4; }
+
+  /* Cards — bottom row, spread across with gaps between */
+  .p-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+    text-decoration: none;
+    color: var(--ink);
+    min-height: 5.5rem;
+    transition: filter 0.15s;
+  }
+
+  .p-card:hover { filter: brightness(0.93); }
+
+  .p-card.coral {
+    background: #ecc8bc;
+  }
+
+  .p-card.mustard {
+    background: #edd99a;
+  }
+
+  .p-card.teal {
+    background: #b8cec8;
+  }
+
+  .p-card-num {
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-faded);
+  }
+
+  .p-card-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+
+  /* ---- ABOUT ---- */
+  .about {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    margin-top: 3rem;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .about p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    margin: 0;
+    color: var(--ink-faded);
+  }
+
+  .about-aside {
+    border-left: 1px solid var(--rule);
+    padding-left: 2rem;
+  }
+
+  .about-aside p { font-size: 0.82rem; }
+
+  /* ---- WRITING ---- */
+  .writing-section {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-label {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-ghost);
+    margin-bottom: 1rem;
+  }
+
+  .post-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+
+  .post-date {
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    color: var(--ink-ghost);
+  }
+
+  .post-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--ink-ghost);
+  }
+
+  /* ---- NOW ---- */
+  .now-section { padding: 2.5rem 0; }
+
+  .now-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--ink-faded);
+  }
+
+  .dot { color: var(--ink-ghost); }
+
+  /* ---- MOBILE ---- */
+  @media (max-width: 600px) {
+    .poster {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto 1.5rem auto auto 1.5rem auto auto;
+    }
+
+    .p-firstname  { grid-column: 1 / -1; grid-row: 1; }
+    .p-facts      { grid-column: 1 / -1; grid-row: 2; flex-direction: row; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-self: start; margin-top: 1rem; }
+    .p-lastname   { grid-column: 1 / -1; grid-row: 3; }
+    .p-lede       { grid-column: 1 / -1; grid-row: 4; max-width: none; }
+
+    .p-card.coral   { grid-column: 1; grid-row: 6; }
+    .p-card.mustard { grid-column: 2; grid-row: 6; }
+    .p-card.teal    { grid-column: 1 / -1; grid-row: 7; }
+
+    .about {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .about-aside {
+      border-left: none;
+      padding-left: 0;
+      border-top: 1px solid var(--rule);
+      padding-top: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,281 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Home — V3 Blend">
+  <section class="hero">
+    <div class="name-row">
+      <div class="name-line1">
+        <h1 class="name">Franc<em>o</em>is</h1>
+        <div class="name-accent coral"></div>
+      </div>
+      <h1 class="name">van Kempen</h1>
+    </div>
+
+    <div class="intro-band">
+      <div class="intro-left">
+        <p class="lede">
+          I like hard pr<span class="fo">o</span>blems. Right now that means
+          AI systems — compilers, agent executi<span class="fo">o</span>n engines,
+          distributed platf<span class="fo dark">o</span>rms.
+        </p>
+      </div>
+      <div class="intro-right">
+        <div class="fact">
+          <span class="fact-label">Role</span>
+          <span class="fact-value">Principal Engineer</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">At</span>
+          <span class="fact-value"><a href="https://atlastix.io">Atlastix</a></span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">Based</span>
+          <span class="fact-value">Melb<span class="fo">o</span>urne</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">Study</span>
+          <span class="fact-value">UniMelb</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card" style="background: #f0d8d0;">
+      <h2>C<em>o</em>mpilers &amp; Languages</h2>
+      <p>Custom DSL with a hand-written compiler. Durable workflow engine on Temporal. An agent factory that keeps long-running agents viable in production.</p>
+    </div>
+    <div class="feature-card" style="background: #f0e0a0;">
+      <h2>Cit<em>i</em>es &amp; P<span class="fo dark">o</span>litics</h2>
+      <p>NSW Regional Youth Taskforce. State Emergency Service storm operator. A stint in politics. Computing &amp; Urban Planning at the University of Melbourne.</p>
+    </div>
+    <div class="feature-card" style="background: #c8ddd8;">
+      <h2>Writing</h2>
+      <p class="coming-soon">Why I built a DSL instead <span class="fo">o</span>f using Python's AST module <span class="post-status">soon</span></p>
+    </div>
+  </section>
+
+  <section class="now-bar">
+    <span class="now-label">Now</span>
+    <span>Execution engines &amp; DSL compilers</span>
+    <span class="sep">·</span>
+    <span>B. Design at UniMelb</span>
+    <span class="sep">·</span>
+    <span>Looking for what's next</span>
+  </section>
+</Base>
+
+<style>
+  /* --- V3: Blended --- */
+
+  .hero {
+    padding-top: 2rem;
+  }
+
+  /* Name with color accent between lines */
+  .name-row {
+    margin-bottom: 2.5rem;
+  }
+
+  .name-line1 {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: clamp(2.8rem, 8vw, 4.2rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  .name em {
+    font-style: italic;
+  }
+
+  .name-accent {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .name-accent.coral {
+    background: #e8a090;
+  }
+
+  /* Intro band — lede left, facts right */
+  .intro-band {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3rem;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 2.5rem 0;
+  }
+
+  .lede {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: var(--ink-faded);
+    margin: 0;
+  }
+
+  /* Filled-o: colored circle inside o */
+  .fo {
+    position: relative;
+    display: inline-block;
+  }
+
+  .fo::after {
+    content: '';
+    position: absolute;
+    width: 0.38em;
+    height: 0.38em;
+    background: var(--accent);
+    border-radius: 50%;
+    top: 0.3em;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+    opacity: 0.6;
+  }
+
+  .fo.dark::after {
+    background: #d4a020;
+  }
+
+  /* Facts */
+  .intro-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    justify-content: center;
+  }
+
+  .fact {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+  }
+
+  .fact-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-ghost);
+    min-width: 3rem;
+  }
+
+  .fact-value {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .fact-value a {
+    color: var(--ink);
+    text-decoration-color: var(--accent);
+  }
+
+  /* Feature cards — color as full background */
+  .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    margin: 3rem -var(--margin, 2rem);
+  }
+
+  /* fallback for the negative margin with variable */
+  .features {
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 3rem;
+    margin-bottom: 0;
+  }
+
+  .feature-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .feature-card h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: 1.3rem;
+    margin: 0 0 0.8rem;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .feature-card h2 em {
+    font-style: italic;
+  }
+
+  .feature-card p {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--ink-faded);
+    margin: 0;
+  }
+
+  .post-status {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid var(--ink-ghost);
+    color: var(--ink-ghost);
+    padding: 0.1em 0.5em;
+    vertical-align: middle;
+    margin-left: 0.3rem;
+  }
+
+  /* Now bar */
+  .now-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--rule);
+    font-size: 0.88rem;
+    color: var(--ink-faded);
+  }
+
+  .now-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-ghost);
+    margin-right: 0.5rem;
+  }
+
+  .sep {
+    color: var(--ink-ghost);
+  }
+
+  @media (max-width: 700px) {
+    .name-row {
+      gap: 0.8rem;
+    }
+
+    .name-accent {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    .intro-band {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .features {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/v2.css';
+
+const posts: { slug: string; title: string; date: string }[] = [];
+const latestPosts = posts.slice(0, 3);
+---
+
+<Base title="Home">
+  <section class="v2-hero">
+    <h1 class="v2-name">
+      <span class="line">Franc<em>o</em>is</span>
+      <span class="line indent">van Kempen</span>
+    </h1>
+    <p class="v2-lede">
+      I like <span class="hi teal">hard problems</span>. Systems that are
+      difficult to get right — whether that's a
+      <span class="hi coral">compiler</span> or a
+      <span class="hi mustard">city</span>.
+    </p>
+  </section>
+
+  <section class="v2-band coral-band">
+    <div class="band-inner">
+      <div class="band-header">
+        <span class="band-number">01</span>
+        <h2>Systems</h2>
+      </div>
+      <div class="band-content">
+        <p>
+          I design and build systems that hold up under real constraints.
+          Compilers, distributed platforms, agentic architectures. Currently
+          at <a href="https://kogan.com">Kogan</a>. Previously built the
+          core AI platform at Atlastix from the ground up.
+        </p>
+        <div class="band-meta">
+          <a href="/work" class="band-link">See work &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-band mustard-band">
+    <div class="band-inner">
+      <div class="band-header">
+        <span class="band-number">02</span>
+        <h2>Cities</h2>
+      </div>
+      <div class="band-content">
+        <p>
+          The same systems thinking, different domain. Studying Urban Planning
+          at the University of Melbourne. NSW Regional Youth Taskforce. State
+          Emergency Service storm operator. A stint in politics.
+        </p>
+        <div class="band-meta">
+          <a href="/beyond-software" class="band-link">Beyond software &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-band teal-band">
+    <div class="band-inner">
+      <div class="band-header">
+        <span class="band-number">03</span>
+        <h2>Writing</h2>
+      </div>
+      <div class="band-content">
+        {latestPosts.length > 0 ? (
+          latestPosts.map(post => (
+            <div class="v2-post">
+              <a href={`/writing/${post.slug}`} class="v2-post-title">{post.title}</a>
+              <span class="v2-post-date">{post.date}</span>
+            </div>
+          ))
+        ) : (
+          <p class="v2-post-empty">Coming soon.</p>
+        )}
+        <div class="band-meta">
+          <a href="/writing" class="band-link">All writing &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-now">
+    <span class="label">Now</span>
+    <div class="v2-now-items">
+      <span>Execution engines &amp; DSL compilers</span>
+      <span class="sep">·</span>
+      <span>B. Design at UniMelb</span>
+      <span class="sep">·</span>
+      <span>Looking for what's next</span>
+    </div>
+  </section>
+</Base>
