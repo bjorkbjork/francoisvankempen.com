@@ -9,11 +9,11 @@ function tagStyle(tag: string) {
 }
 ---
 
-<Base title="Work">
+<Base title="Work" accent="#e8a090">
   <h1>Work</h1>
 
-  <p class="serif" style="color: var(--ink-faded); font-style: italic; margin-bottom: 3rem;">
-    Principal Engineer and platform architect specialising in production-grade agentic AI systems. Not every enterprise process should be handed to a probabilistic agent. Processes where the <em>how</em> is critical demand deterministic, auditable execution. Processes where only the <em>what</em> matters are where agents thrive.
+  <p style="font-style: italic; margin-bottom: 3rem;">
+    Principal Engineer and platform architect specialising in production-grade <span class="hi coral">agentic AI systems</span>. Not every enterprise process should be handed to a probabilistic agent. Processes where the <em>how</em> is critical demand <span class="hi coral">deterministic, auditable execution</span>. Processes where only the <em>what</em> matters are where agents thrive.
   </p>
 
   <section class="work-section">
@@ -31,7 +31,26 @@ function tagStyle(tag: string) {
   <hr />
 
   <section class="work-section">
-    <h2>Principal Engineer <span class="muted" style="font-family: var(--font-body); font-size: 0.85rem;">Atlastix &middot; Sep 2025 &ndash; Present</span></h2>
+    <h2>AI Automation &amp; Architecture Lead <span class="muted" style="font-family: var(--font-body); font-size: 0.85rem;">Kogan.com &middot; Jun 2026 &ndash; Present</span></h2>
+
+    <div class="work-tags">
+      {['Python', 'TypeScript', 'Agentic AI'].map(tag => (
+        <span class="work-tag" style={tagStyle(tag)}>{tag}</span>
+      ))}
+    </div>
+
+    <ul>
+      <li>Reporting directly to CEO and CTO. Hands-on AI lead responsible for how autonomous agents are built, deployed, and governed across the business.</li>
+      <li>Architecting and shipping production agents across purchasing, marketing, customer operations, and supply chain &mdash; integrated with Kogan's e-commerce stack, ERPs, and internal systems.</li>
+      <li>Designing human-in-the-loop frameworks and approval gates for agent actions touching production systems.</li>
+      <li>Setting the standard for AI security, cost discipline, and engineering quality across all AI work at Kogan.</li>
+    </ul>
+  </section>
+
+  <hr />
+
+  <section class="work-section">
+    <h2>Principal Engineer <span class="muted" style="font-family: var(--font-body); font-size: 0.85rem;">Atlastix &middot; Sep 2025 &ndash; May 2026</span></h2>
 
     <p class="muted" style="font-style: italic;">Promoted to Principal Engineer within six months after independently delivering the company's core AI platform.</p>
 
@@ -42,12 +61,12 @@ function tagStyle(tag: string) {
     </div>
 
     <ul>
-      <li>Designed and built a custom programming language &mdash; hand-written lexer, recursive descent parser, type checker, and a Rust/WASM compiler with three targets. The platform's core differentiator.</li>
+      <li>Designed and built a custom DSL &mdash; hand-written lexer, recursive descent parser, type checker, and a Rust/WASM compiler with three targets. The platform's core differentiator.</li>
       <li>Architected the durable workflow engine and agent factory on Temporal, with microservice isolation via Kafka for independent scaling and failure containment.</li>
       <li>Built a provider-agnostic inference layer routing across GCP, Azure, and AWS &mdash; no vendor lock-in on models or cloud.</li>
       <li>Designed human-in-the-loop gating for agent actions, process mining and extraction pipelines, and consulted directly with enterprise clients on automation strategy.</li>
-      <li>Owned infrastructure end-to-end: Kubernetes on AKS, Terraform IaC, Helm charts, and GitHub Actions CI/CD across 7 deployment environments. Shipped 65+ production releases.</li>
-      <li>Led engineering hiring, defined technical direction across 21 repositories, and represented engineering in customer and sales meetings.</li>
+      <li>Owned infrastructure end-to-end: Kubernetes on AKS, Terraform IaC, Helm charts, and GitHub Actions CI/CD across multiple deployment environments.</li>
+      <li>Led engineering hiring, defined technical direction, and represented engineering in customer and sales meetings.</li>
     </ul>
   </section>
 
@@ -116,7 +135,7 @@ function tagStyle(tag: string) {
   <hr />
 
   <p>
-    Available for senior engineering roles, technical consulting in the AI automation space, and conversations about hard problems. <a href="mailto:francois@francoisvankempen.com">Get in touch.</a>
+    Available for senior engineering roles, technical consulting in the AI automation space, and conversations about hard problems. <a href="/contact">Get in touch.</a>
   </p>
 </Base>
 

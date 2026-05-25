@@ -3,43 +3,119 @@ import Post from '../../layouts/Post.astro';
 ---
 
 <Post
-  title="Why I built a DSL instead of using Python's AST module"
-  date="April 2026"
-  description="The decisions behind building a complete programming language for AI-generated workflow automation — and why the obvious approach would have failed."
+  title="Why I killed the DAG and built a DSL"
+  date="May 2026"
+  description="We had an n8n-style workflow builder. It worked. Then an AP automation workflow hit 50 nodes and I realized nobody could read it, nobody could review it, and no AI could build it. So I wrote a compiler."
 >
 
   <p>
-    When I told people we were building a custom programming language, the first question was always the same: why not just use Python? You could restrict it, parse it with the <code>ast</code> module, validate it at the edges. Python is already there.
+    We built a workflow engine because a client wanted us to do accounts payable automation. You can't just throw an agent at invoice processing &mdash; there are too many verification steps, too many places where a hallucinated answer means money leaving the building. So we needed deterministic, reusable workflows that we could scale across clients.
   </p>
 
   <p>
-    They weren't wrong that it would have worked. The question is: worked for what, and for how long?
+    The first version was an n8n-style visual DAG builder. Nodes, edges, drag-and-drop. It worked. And then the AP automation workflow grew to fifty or sixty nodes with multiple loops and branching logic, and the CEO of the company told me he didn't want me showing it during demos because it looked messy and confusing.
   </p>
-
-  <h2>The problem with Python-as-DSL</h2>
 
   <p>
-    <em>Write your thoughts here. This is a placeholder to get you started.</em>
+    That was the moment. If the person running the company doesn't want to show the product working, something is fundamentally wrong with the representation.
   </p>
 
-  <h2>Why it looks like Python at all</h2>
+  <h2>The COBOL problem</h2>
 
-  <p>...</p>
+  <p>
+    The DAG builder was supposed to make workflows accessible to non-engineers. It's the same pitch every low-code platform makes: business people can see what's happening without reading code. But it's the COBOL problem all over again. COBOL was designed to read like English so managers could understand it. What actually happened is it ended up too complex for business people to understand, and in trying to make it approachable, it hamstrung the developers who had to maintain it.
+  </p>
 
-  <h2>From DAG to structured AST — edges as inevitability</h2>
+  <p>
+    Visual DAGs have the same failure mode. A ten-node workflow looks clean. A fifty-node workflow with loops, branches, error handling, and parallel execution looks like a plate of spaghetti. And the JSON underneath &mdash; hundreds of lines with UUIDs for node IDs, edges and nodes in separate arrays, so you're jumping up and down the file trying to trace what connects to what. Code review was impossible. A PR diff of two workflow versions was meaningless noise.
+  </p>
 
-  <p>...</p>
-
-  <h2>Why it's cheaper for AI to generate</h2>
-
-  <p>...</p>
-
-  <h2>The CLI as the contract</h2>
-
-  <p>...</p>
+  <p>
+    So I had two options: keep trying to make the visual builder simpler (which meant taking features away from developers), or give developers a representation they actually know how to work with &mdash; code.
+  </p>
 
   <h2>Probabilistic determinism</h2>
 
-  <p>...</p>
+  <p>
+    Not every enterprise process should be handed to a probabilistic agent. The question is whether you care more about the <em>what</em> or the <em>how</em>.
+  </p>
+
+  <p>
+    A restaurant reservation agent &mdash; you care about the what. Time, party size, special requests. It doesn't matter how the agent gets there. Invoice processing &mdash; you care about the how. You need to verify the vendor, match the purchase order, run a three-way match against the goods receipt. The verification <em>process</em> matters, not just the answer.
+  </p>
+
+  <p>
+    But even inside a deterministic workflow, some steps are fundamentally probabilistic. Extracting invoice fields from a PDF is OCR and language understanding. Running a three-way match where the data formats don't align is a reasoning problem. So the architecture is a deterministic shell wrapping probabilistic agents at specific, bounded points. All connectivity, routing, and data transformations are deterministic. The agents do matching and verification &mdash; they don't get tools, they're text transformations. Take this PDF, give me a structured model. Take these three documents, tell me if they match, give me a confidence score and reasons.
+  </p>
+
+  <p>
+    The deterministic workflow gates on those outputs. If confidence is below threshold, or if the reasons include a red flag, it routes to a human. If there's a discrepancy between agent output and ground truth data from SAP, we pop it out and say: something might be wrong, take a look.
+  </p>
+
+  <h2>Why a DSL instead of Python</h2>
+
+  <p>
+    When I told people I was building a custom DSL, the first question was always: why not just use Python? Parse it with the <code>ast</code> module, whitelist the allowed constructs, reject everything dangerous. Python is already there.
+  </p>
+
+  <p>
+    The original design document actually described exactly that approach. <code>.atlx</code> files, Python syntax, <code>ast.parse()</code> does the heavy lifting, a tree walker outputs JSON. Estimated timeline: two to three weeks.
+  </p>
+
+  <p>
+    Three things killed that plan.
+  </p>
+
+  <p>
+    First, I wanted the compiler to run in the browser. We were building a web-based editor, and I needed parsing, formatting, linting, and autocomplete to happen client-side with zero latency. Python doesn't compile to WebAssembly. Rust does.
+  </p>
+
+  <p>
+    Second, I didn't trust the security model. The whole point of a DSL is that the code never executes &mdash; it compiles to a JSON tree that the workflow engine interprets. With Python's <code>ast</code> module, you're one missed validation away from arbitrary code execution. I was using AI to help build this, and I was not comfortable that any of it could accidentally become executable. Rust compiling to an inert JSON IR gave me a hard guarantee.
+  </p>
+
+  <p>
+    Third, I needed three compile targets: a WASM module for the browser editor, a PyO3 binding for the Python workflow engine, and a native CLI for the AI agents to call when they need to format, lint, or look up node documentation. One Rust crate, three targets. Python couldn't give me that.
+  </p>
+
+  <p>
+    The language uses Python-like syntax because of economics. LLMs are already great at generating Python, and the token density per unit of logic is high &mdash; you can express a workflow in Python-like syntax for a fraction of the tokens a C-like language would need. We tried having AI generate the JSON DAG format directly. The model would lose track of which edge connected to which node, hallucinate UUIDs, and produce workflows that looked structurally valid but were logically broken.
+  </p>
+
+  <h2>From DAG to structured AST</h2>
+
+  <p>
+    The shift to a DSL changed the representation itself. A visual DAG is a flat graph &mdash; nodes and edges in a bag, structure inferred by tracing connections. The DSL compiler outputs an IR where structure is explicit: loops contain their bodies, branches contain their paths, parallel blocks contain their branches.
+  </p>
+
+  <p>
+    We moved off React Flow and built our own renderer that walks the IR tree. The visualization is computed from the AST. It can't become spaghetti because the data structure doesn't allow it. The fifty-node workflow that the CEO didn't want to demo became a readable, collapsible tree.
+  </p>
+
+  <h2>What AI built, and what it couldn't</h2>
+
+  <p>
+    I knew nothing about compilers before this. I spent three days planning and researching before writing any code, then started in Rust with the lexer and parser. AI was good at scaffolding &mdash; token definitions, basic parser structure, serialization boilerplate. Where it fell over was domain-specific edge cases. The scope checker didn't understand that variables assigned in both sides of a try/except are guaranteed to exist afterward. The type checker didn't track conflicts across parallel execution blocks. These are workflow-DSL-specific problems with no textbook answer.
+  </p>
+
+  <p>
+    My testing strategy had two layers. First, hand-written tests for every construct &mdash; covering the lexer, parser, scope checker, type checker, serializer, formatter, converter, and validator. I'd write the tests for the weird cases before the implementation.
+  </p>
+
+  <p>
+    Second, I'd spin up Claude Code and tell it to write real workflows in the DSL. This was the most effective debugging tool I had. One session found ten parser bugs in a single sitting &mdash; trailing commas, typed parameters, inline comments after <code>return</code>, comments before the workflow declaration, multi-argument <code>range()</code>. The parser handled the language as I'd designed it, but the AI treated it as Python, and Python allows all of those things. I'd been too close to the grammar to see them as gaps.
+  </p>
+
+  <p>
+    The formatter would see <code>Optional[int]</code> and treat the <code>[</code> as a collection literal, breaking the type annotation across two lines. The lexer didn't handle non-breaking spaces &mdash; legacy client data had U+00A0 embedded in strings, and my tests all used clean ASCII. After that I added a fixture suite built from sanitized production data.
+  </p>
+
+  <p>
+    Roughly a fifth of all commits on the compiler are bug fixes. None of them reached production.
+  </p>
+
+  <p>
+    The six-pass formatter, the Lezer grammar for CodeMirror autocomplete, the lenient parser that returns an IR even when the source is broken so the editor can show diagnostics mid-keystroke &mdash; nobody asked for any of those. I built them because the product needed them.
+  </p>
 
 </Post>

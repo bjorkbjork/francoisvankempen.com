@@ -44,11 +44,11 @@ const projects: {
 
 ---
 
-<Base title="Projects">
+<Base title="Projects" accent="#e8a090">
   <h1>Projects</h1>
 
-  <p class="serif" style="color: var(--ink-faded); font-style: italic; margin-bottom: 3rem;">
-    Things I've built outside of work.
+  <p style="font-style: italic; margin-bottom: 3rem;">
+    Things I've <span class="hi coral">built</span> outside of work.
   </p>
 
   {projects.length === 0 && (
@@ -57,11 +57,6 @@ const projects: {
 
   {projects.map(project => (
     <article class="project-entry">
-      {project.image && (
-        <div class="project-image">
-          <img src={project.image} alt={project.name} />
-        </div>
-      )}
       <h2>
         {project.url ? (
           <a href={project.url}>{project.name}</a>
@@ -70,6 +65,11 @@ const projects: {
         )}
         <span class="project-date">{project.date}</span>
       </h2>
+      {project.image && (
+        <div class="project-image">
+          <img src={project.image} alt={project.name} />
+        </div>
+      )}
       <p>{project.description}</p>
       <div class="project-meta">
         <div class="project-tags">
@@ -147,8 +147,13 @@ const projects: {
   }
 
   .project-entry p {
-    font-size: 0.95rem;
+    border-left: 4px solid var(--coral);
+    padding: 0.8rem 1.5rem;
     margin: 0 0 1rem;
+    font-style: italic;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    background: color-mix(in srgb, var(--coral) 6%, transparent);
   }
 
   .project-meta {

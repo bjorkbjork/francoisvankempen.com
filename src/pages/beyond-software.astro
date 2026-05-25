@@ -2,13 +2,13 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Beyond Software">
+<Base title="Beyond Software" accent="#d4a020">
   <h1>Beyond Software</h1>
 
-  <p class="serif" style="color: var(--ink-faded); font-style: italic; margin-bottom: 3rem;">
-    I grew up in a brownstone in Cobble Hill, Brooklyn — a walkable, human-scale neighbourhood
+  <p style="font-style: italic; margin-bottom: 3rem;">
+    I grew up in a brownstone in <span class="hi mustard">Cobble Hill, Brooklyn</span> — a walkable, human-scale neighbourhood
     where I could navigate the city on the subway before I could drive. Then I moved to regional
-    NSW at eleven, and there were two buses.
+    NSW at eleven, and there were <span class="hi mustard">two buses</span>.
   </p>
 
   <section class="bs-section">
@@ -19,6 +19,7 @@ import Base from '../layouts/Base.astro';
       up under real constraints, at scale, for everyone? The neighbourhood I grew up in didn't
       just happen. It had to be fought for, and worked on, consistently. That's what planning is.
     </p>
+    <blockquote class="pullquote">The neighbourhood I grew up in didn't just happen. It had to be fought for.</blockquote>
   </section>
 
   <hr />
@@ -40,6 +41,7 @@ import Base from '../layouts/Base.astro';
       licence means losing your income, your independence, and often your mental health. Laws that
       punish people without offering them an alternative aren't justice. They're just punishment.
     </p>
+    <blockquote class="pullquote">Public transport is not a convenience. It is infrastructure that determines who gets to participate in a city and who doesn't.</blockquote>
   </section>
 
   <hr />
@@ -104,5 +106,15 @@ import Base from '../layouts/Base.astro';
 
   .bs-section p {
     font-size: 0.95rem;
+  }
+
+  .pullquote {
+    border-left: 4px solid var(--mustard);
+    padding: 0.8rem 1.5rem;
+    margin: 1.5rem 0 0.5rem;
+    font-style: italic;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    background: color-mix(in srgb, var(--mustard) 6%, transparent);
   }
 </style>

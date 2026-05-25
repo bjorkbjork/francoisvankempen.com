@@ -1,4 +1,50 @@
-@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&display=swap');
+@font-face {
+  font-family: 'Special Elite';
+  src: url('/fonts/SpecialElite-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('/fonts/CourierPrime-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('/fonts/CourierPrime-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('/fonts/CourierPrime-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IM Fell English';
+  src: url('/fonts/IMFellEnglish-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IM Fell English';
+  src: url('/fonts/IMFellEnglish-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
 
 :root {
   --paper: #f5f0e8;
@@ -31,6 +77,8 @@ html {
   font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
@@ -51,7 +99,7 @@ body::before {
   top: 0;
   bottom: 0;
   width: 1px;
-  background: rgba(139, 32, 0, 0.15);
+  background: color-mix(in srgb, var(--page-accent, #8b2000) 15%, transparent);
   pointer-events: none;
   z-index: 0;
 }
@@ -109,7 +157,6 @@ blockquote {
   border-left: 2px solid var(--ink-ghost);
   padding-left: 1.5rem;
   margin: 1.5rem 0;
-  color: var(--ink-faded);
   font-style: italic;
 }
 
@@ -144,6 +191,15 @@ li { margin-bottom: 0.4rem; }
   color: var(--ink-ghost);
   font-size: 0.85rem;
 }
+
+.hi {
+  border-bottom: 3px solid transparent;
+  padding-bottom: 1px;
+}
+
+.hi.coral   { border-bottom-color: var(--coral); }
+.hi.mustard { border-bottom-color: var(--mustard); }
+.hi.teal    { border-bottom-color: var(--teal); }
 
 .serif {
   font-family: var(--font-serif);
