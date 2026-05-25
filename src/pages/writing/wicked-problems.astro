@@ -1,0 +1,80 @@
+---
+import Post from '../../layouts/Post.astro';
+---
+
+<Post
+  title="Wicked Problems and Software"
+  date="September 2025"
+  description="Rittel and Webber's wicked problems, and why software engineering is the practice of solving them."
+>
+
+  <div class="course-note">Introduction to Urban Planning (PLAN 10002), University of Melbourne. 20 September, 2025.</div>
+
+  <p>
+    Wicked Problems, as defined by Horst Rittel and Melvin Webber in their 1973 paper,
+    <em>Dilemmas in a General Theory of Planning</em>, are problems with ill-defined requirements and no clear
+    solution, whereby the mere act of proposing a solution is inseparable to one&rsquo;s understanding of the
+    problem &mdash; and thus from one&rsquo;s world view. Throughout their paper, Rittel and Webber continuously
+    contrast the &lsquo;wicked problems&rsquo; the planner or policy strategist faces to the &lsquo;clean problems&rsquo; that the
+    scientist or engineer faces. While this appears a sound contrast, ask any engineer, and they will
+    emphatically decry it to be false. It is my opinion that any problem connected even indirectly to the
+    real world, and therefore to real people, is inherently a wicked problem. Herein, I shall show how the
+    practice of software engineering is the practice of solving wicked problems.
+  </p>
+
+  <p>
+    My profession is software engineering. Distinct from the theoretical computer sciences,
+    software engineers dwell not in abstract equations, but in solving real world problems &mdash; through
+    software. This is what makes us an industry of engineers, not scientists. Currently, I am in the process
+    of designing a comprehensive security system. The requirements came in as they always do, fuzzily
+    and ill-defined: &ldquo;make the system secure&rdquo;. But what does this mean? There are infinite enumerations
+    of how to make the system secure, and each requires the engineer to have a certain degree of
+    understanding as to what &lsquo;secure&rsquo; actually means. My approach has been to enact wide-ranging
+    role-based access-control (RBAC), wherein all users on the system must be given a role. In RBAC,
+    users are assigned roles that determine what parts of a system they can view or change. Roles map to
+    scopes&mdash;categories such as agents, logs, or payments&mdash;with basic permissions like read, create,
+    update, or delete. These permissions are further grouped into &ldquo;security groups,&rdquo; so, for instance, Bob
+    might read all agents in groups A&ndash;C but edit only group B. RBAC is a well-known security paradigm,
+    but it is to &lsquo;make the system secure&rsquo; as &lsquo;build a public transit network&rsquo; is to &lsquo;there is too much traffic
+    in the city&rsquo;. There are infinite ways to implement RBAC, just as there are infinite methods that do not
+    involve RBAC. Choosing one is dependent on the world-view of the engineer. Through pursuing the
+    solution, one discovers the fractal nature of all problems. As one problem is solved, five more are
+    revealed. A problem is only declared &lsquo;solved&rsquo; when the engineer runs out of patience or time to
+    squash the remaining edge-cases. As DeGrace and Stahl observe in <em>Wicked Problems, Righteous
+    Solutions</em> (1990), software engineering itself was recognized decades ago as a field defined by wicked
+    problems, whereby the operating paradigm was shifted into a &lsquo;revisable&rsquo; methodology to attempt to
+    combat the incomplete requirements, shifting contexts, and stakeholder conflicts &mdash; echoing precisely
+    the dilemmas Rittel and Webber describe.
+  </p>
+
+  <p>
+    Production software systems are immense and complex. Once implemented, a foundational
+    feature like the security system is obdurate to the point of invincibility. Making any meaningful
+    changes would require a complete rebuild of the system end-to-end, making every attempt count. You
+    get but one shot. Though I did not know them by the name &lsquo;wicked problem&rsquo;, I am faced with solving
+    them every day. Rittel and Webber have given me the perfect way in which to describe them.
+  </p>
+
+  <h2>References</h2>
+  <ul class="references">
+    <li>Rittel, H. W., &amp; Webber, M. M. (1973). Dilemmas in a General Theory of Planning. <em>Policy Sciences</em>, 4(2), 155&ndash;169.</li>
+    <li>DeGrace, P., &amp; Stahl, L. H. (1990). <em>Wicked Problems, Righteous Solutions: a Catalogue of Modern Software Engineering Paradigms</em>. Yourdon Press.</li>
+  </ul>
+
+</Post>
+
+<style>
+  .course-note {
+    font-style: italic;
+    font-size: 0.82rem;
+    color: var(--ink-ghost);
+    margin-bottom: 2rem;
+  }
+  .references {
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+  .references li {
+    margin-bottom: 0.75rem;
+  }
+</style>

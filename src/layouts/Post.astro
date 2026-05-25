@@ -10,11 +10,11 @@ interface Props {
 const { title, date, description } = Astro.props;
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} stickyTitle={title} stickyDate={date}>
   <article class="post">
     <header class="post-header">
       <p class="post-date muted">{date}</p>
-      <h1>{title}</h1>
+      <h1 id="post-title">{title}</h1>
       {description && <p class="post-desc serif">{description}</p>}
       <hr class="post-rule" />
     </header>
@@ -22,6 +22,27 @@ const { title, date, description } = Astro.props;
     <div class="post-body">
       <slot />
     </div>
+
+    <section class="post-comments">
+      <hr />
+      <h2>Comments</h2>
+      <script
+        src="https://giscus.app/client.js"
+        data-repo="bjorkbjork/francoisvankempen.com"
+        data-repo-id=""
+        data-category="Comments"
+        data-category-id=""
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light"
+        data-lang="en"
+        crossorigin="anonymous"
+        async
+      ></script>
+    </section>
 
     <footer class="post-footer">
       <hr />
@@ -73,7 +94,7 @@ const { title, date, description } = Astro.props;
     margin-top: 3rem;
   }
 
-  .post-body :global(p:first-child::first-letter) {
+  .post-body :global(p:first-of-type::first-letter) {
     font-family: var(--font-display);
     font-size: 3.2em;
     line-height: 0.8;
@@ -89,4 +110,17 @@ const { title, date, description } = Astro.props;
   .post-footer p {
     margin-top: 1.5rem;
   }
+
 </style>
+
+<script>
+  const title = document.getElementById('post-title');
+  const sticky = document.getElementById('sticky-subtitle');
+  if (title && sticky) {
+    const observer = new IntersectionObserver(
+      ([entry]) => sticky.classList.toggle('visible', !entry.isIntersecting),
+      { threshold: 0 }
+    );
+    observer.observe(title);
+  }
+</script>
